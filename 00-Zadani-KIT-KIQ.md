@@ -43,14 +43,18 @@
 
 ---
 
-## Rozpočet rozsahu (8–12 stran summary bez citací a zdrojů)
-- **Executive Summary (BLUF) + Metodika & Zpravodajský cyklus:** ~1,5 strany
-- **KIQ1 — Legislativa, povinnosti a dotčené sektory:** ~2,0 strany
-- **KIQ2 — Připravenost firem a bariéry implementace:** ~2,0 strany
-- **KIQ3 — Struktura trhu a klíčoví hráči v ČR:** ~2,5 strany
-- **KIQ4 — Nové byznysové a partnerské modely + výhled trhu:** ~2,0 strany
-- **Doporučení pro management a analytiky trhu:** ~1,0 strana
-- *(Celkem ~10–11 stran čistého textu + přehledné tabulky a grafy)*
+## Rozpočet rozsahu (cca 8–12 normostran bez citací a zdrojů)
+*(1 normostrana = 1 800 znaků včetně mezer → cílový rozsah čistého textu: **14 400–21 600 znaků včetně mezer**)*
+
+- **Executive Summary (BLUF) + Úvod** *(motivace bez klišé „Tato semestrální práce…“, cíl, KIT a výzkumné otázky KIQ1–KIQ4)*: ~1,0 NS (~1 800 znaků)
+- **Teoretická východiska a metodika** *(kontext CI, zpravodajský cyklus, přehled literatury a zdrojů, Admiralty škála, kontext NIS2)*: ~1,5 NS (~2 700 znaků)
+- **Analytická část (vlastní CI analýza dat a trhu):**
+  - **KIQ1 — Regulatorní povinnosti a dotčené sektory:** ~1,5–2,0 NS (~2 700–3 600 znaků)
+  - **KIQ2 — Připravenost českých organizací a bariéry implementace:** ~1,5–2,0 NS (~2 700–3 600 znaků)
+  - **KIQ3 — Struktura českého trhu bezpečnostních služeb a klíčoví hráči:** ~2,0–2,5 NS (~3 600–4 500 znaků)
+  - **KIQ4 — Nové byznysové a partnerské modely + výhled trhu:** ~1,5 NS (~2 700 znaků)
+- **Závěr a doporučení** *(shrnutí zjištění, přínosy práce, doporučení pro management a analytiky trhu)*: ~1,0 NS (~1 800 znaků)
+- *(Celkem **~10–11,5 NS**, tj. **~18 000–20 700 znaků vč. mezer** čistého textu + tabulky, grafy a seznam použité literatury dle APA)*
 
 ## Checklist
 - [x] Schválené téma, KIT, KIQ1–KIQ4 a základní zdroje
