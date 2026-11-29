@@ -1,0 +1,118 @@
+\documentclass[12pt,a4paper]{report}
+
+% Načtení vlastních maker (soubor makra.sty musí být ve stejné složce)
+\usepackage{makra}
+
+% --- Velká titulní strana ---
+\newif\ifshorttitlepage
+%\shorttitlepagetrue
+\shorttitlepagefalse
+
+% --- DEFINICE PROMĚNNÝCH PRO TITULNÍ STRANU ---
+\def\NazevPrace{Analýza trhu kybernetické bezpečnosti v ČR a dopady nového zákona o kybernetické bezpečnosti (NIS2)}
+\def\TypPrace{Týmový projekt -- Summary (TEAM12)}
+\def\Program{4IT550 Competitive Intelligence}
+\def\Predmet{4IT550 Competitive Intelligence}
+\def\Autor{Martin Indra, Adam Vařil, Filip Kováč, Daniel Petr}
+\def\Vedouci{PhDr. Jan Černý, Ph.D.}
+\def\Datum{\today}
+
+\begin{document}
+
+% --- TITULNÍ STRANA ---
+\ifshorttitlepage
+\vspace*{-2cm}
+\noindent\begin{minipage}[t]{0.64\textwidth}
+  \raggedright
+  {\LARGE\bfseries\sffamily\NazevPrace}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.32\textwidth}
+  \raggedleft
+  {\small\Autor}\\
+  {\small\Program}
+\end{minipage}
+\par\vspace{4mm}
+\noindent\rule{\linewidth}{0.6pt}
+\vspace{10mm}
+\else
+\begin{titlepage}
+\begin{center}
+\vspace*{-12mm}
+
+{\LARGE\sffamily
+Vysoká škola ekonomická v Praze\\
+Fakulta informatiky a statistiky\par}
+
+\vspace*{6mm}
+
+\centerline{\mbox{\includegraphics[width=60mm]{FIS_2_logo_cb_rgb.pdf}}}
+
+\vspace*{8mm}
+
+{\Large\bfseries\sffamily\NazevPrace\par}
+
+\vspace*{6mm}
+
+{\large\bfseries\sffamily\TypPrace\par}
+
+\vspace*{10mm}
+\normalsize
+
+\begin{tabular}{rl}
+     Předmět: & \Program \\
+     \noalign{\vspace{1.5mm}}
+     Vedoucí předmětu: & \Vedouci \\
+\end{tabular}
+
+\vfill
+
+\begin{tabular}{rl}
+     Tým: & TEAM12 \\
+     \noalign{\vspace{1.5mm}}
+     Autoři: & \Autor \\
+\end{tabular}
+
+\vspace*{8mm}
+
+\Datum
+
+\end{center}
+\end{titlepage}
+\fi
+
+% ==========================================
+% EXECUTIVE SUMMARY A OBSAH
+% ==========================================
+\tocchap{Executive Summary (BLUF)}
+% Stručné shrnutí hlavních zjištění pro analytiky trhu a management dotčených organizací.
+
+\tableofcontents
+
+% ==========================================
+% HLAVNÍ KAPITOLY (8-12 STRAN SUMMARY)
+% ==========================================
+\chapter{Zpravodajské zadání a metodika}
+% KIT, KIQ1-KIQ4, teritorialita (ČR), aplikace zpravodajského cyklu, hodnocení zdrojů.
+
+\chapter{Regulatorní povinnosti a nejvíce zasažené sektory (KIQ1)}
+% Podklad: analysis/KIQ1-Regulatorni-povinnosti-a-sektory.md
+
+\chapter{Připravenost českých organizací a hlavní překážky (KIQ2)}
+% Podklad: analysis/KIQ2-Pripravenost-a-prekazky.md
+
+\chapter{Struktura českého trhu bezpečnostních služeb a klíčoví hráči (KIQ3)}
+% Podklad: analysis/KIQ3-Struktura-trhu-a-hraci.md a entities/
+
+\chapter{Nové byznysové a partnerské modely v reakci na NIS2 (KIQ4)}
+% Podklad: analysis/KIQ4-Nove-byznysove-modely.md
+
+\chapter{Doporučení pro management a analytiky trhu}
+% Konkrétní závěry a doporučení podporující rozhodování cílové skupiny.
+
+% ==========================================
+% SEZNAM ZDROJŮ
+% ==========================================
+\printbibliography[heading=bibintoc,title={Seznam použité literatury a zdrojů}]
+
+\end{document}

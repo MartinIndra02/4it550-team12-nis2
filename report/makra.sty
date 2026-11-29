@@ -1,0 +1,134 @@
+\ProvidesPackage{makra}
+
+\usepackage[utf8]{inputenc}
+\input biblatex-setup
+
+\usepackage[czech]{babel}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage{csquotes}
+\usepackage{blindtext}
+\usepackage{caption}
+\usepackage{bm}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{bbding}
+\usepackage{enumitem}
+\usepackage{indentfirst}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{dcolumn}
+\usepackage{import}
+\usepackage{float}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{icomma}
+\usepackage{setspace}
+\usepackage{fancyvrb}
+\usepackage{tikz}
+\usepackage[a-2u]{pdfx}
+\usepackage{pmboxdraw}
+\usepackage{listings}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\usepackage{titlesec}
+\titlespacing*{\chapter}{0pt}{-20pt}{20pt}
+
+%Obsahy
+\usepackage{tocloft}
+\setlength\cftparskip{0pt}
+\setlength\cftbeforechapskip{1.5ex}
+\setlength\cftfigindent{0pt}
+\setlength\cfttabindent{0pt}
+\setlength\cftbeforeloftitleskip{0pt}
+\setlength\cftbeforelottitleskip{0pt}
+\setlength\cftbeforetoctitleskip{0pt}
+\renewcommand{\cftlottitlefont}{\Huge\bfseries\sffamily}
+\renewcommand{\cftloftitlefont}{\Huge\bfseries\sffamily}
+\renewcommand{\cfttoctitlefont}{\Huge\bfseries\sffamily}
+
+\usepackage{sectsty}
+\allsectionsfont{\sffamily}
+
+% Obrázky a tabulky číslované po kapitolách
+\usepackage{chngcntr}
+\counterwithin{figure}{chapter}
+\counterwithin{table}{chapter}
+\captionsetup{font=small,labelfont=bf}
+
+\hypersetup{hidelinks}
+\graphicspath{{./figures/}}
+
+\urlstyle{same}
+\nocite{*}
+
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\sloppy
+\emergencystretch=3em
+\hyphenpenalty=5000
+\exhyphenpenalty=5000
+\lefthyphenmin=3
+\righthyphenmin=3
+
+%Hezky chapters
+\makeatletter
+\def\@makechapterhead#1{
+  {\parindent \z@ \raggedright \sffamily
+   \Huge\bfseries \thechapter. #1
+   \par\nobreak
+   \vskip 20\p@
+}}
+\def\@makeschapterhead#1{
+  {\parindent \z@ \raggedright \sffamily
+   \Huge\bfseries #1
+   \par\nobreak
+   \vskip 20\p@
+}}
+\makeatother
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+%%% Prostor reálných, resp. přirozených čísel
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+
+%%% Užitečné operátory pro statistiku a pravděpodobnost
+\DeclareMathOperator{\pr}{\textsf{P}}
+\DeclareMathOperator{\E}{\textsf{E}\,}
+\DeclareMathOperator{\var}{\textrm{var}}
+\DeclareMathOperator{\sd}{\textrm{sd}}
+\DeclareMathOperator{\normd}{\textsf{N}}
+
+%%% Příkaz pro transpozici vektoru/matice
+\newcommand{\T}[1]{#1^\top}
+
+%%% Vychytávky pro matematiku
+\newcommand{\goto}{\rightarrow}
+\newcommand{\gotop}{\stackrel{P}{\longrightarrow}}
+\newcommand{\maon}[1]{o(n^{#1})}
+\newcommand{\abs}[1]{\left|{#1}\right|}
+\newcommand{\dint}{\int_0^\tau\!\!\int_0^\tau}
+\newcommand{\isqr}[1]{\frac{1}{\sqrt{#1}}}
+
+% Toto makro definuje kapitolu, která není očíslovaná, ale je uvedena v obsahu.
+\def\tocsec#1{
+\section*{#1}
+\addcontentsline{toc}{section}{#1}
+}
+
+\def\tocchap#1{
+\chapter*{#1}
+\addcontentsline{toc}{chapter}{#1}
+}
+
+\DefineVerbatimEnvironment{code}{Verbatim}{fontsize=\small, frame=single}
+
+\newtheorem{theorem}{Věta}

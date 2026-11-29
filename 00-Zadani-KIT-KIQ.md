@@ -1,0 +1,65 @@
+# 00 — Zadání, KIT, KIQ a plán týmu (`TEAM12`)
+
+- **Předmět:** 4IT550 Competitive Intelligence (ZS 2026/2027, VŠE FIS)
+- **Tým:** `TEAM12`
+- **Téma:** Kybernetická bezpečnost a nový zákon (NIS2)
+- **Teritorialita:** Česká republika
+- **Odevzdání (Moodle / FeedbackFruits):** **9. 12. 2026 (23:59)**
+- **Prezentace:** **16. 12. 2026 od 13:00** (účast celého týmu povinná)
+
+## Členové týmu
+| Role / Člen | Jméno a příjmení | E-mail | Navrhovaný hlavní blok (KIQ) |
+|---|---|---|---|
+| Člen 1 | Martin Indra | `indm01@vse.cz` | *TBD* |
+| Člen 2 | Adam Vařil | `vara08@vse.cz` | *TBD* |
+| Člen 3 | Filip Kováč | `kovf05@vse.cz` | *TBD* |
+| Člen 4 | Daniel Petr | `petd19@vse.cz` | *TBD* |
+
+---
+
+## Zpravodajské zadání (KIT & KIQ)
+
+- **KIT (Key Intelligence Topic):** Analýza trhu kybernetické bezpečnosti v ČR a dopady nového zákona o kybernetické bezpečnosti (NIS2)
+- **Pro koho je analýza / jaké rozhodnutí podporuje:** Analytici trhu, management organizací dotčených regulací
+- **Teritorialita:** Česká republika
+
+### Key Intelligence Questions (KIQ)
+1. **KIQ1:** Jaké hlavní regulatorní povinnosti přináší nový zákon o kybernetické bezpečnosti (NIS2) pro české organizace a které sektory/typy institucí zasáhne nejvýznamněji? → [KIQ1](analysis/KIQ1-Regulatorni-povinnosti-a-sektory.md)
+2. **KIQ2:** Jaká je aktuální úroveň připravenosti dotčených českých firem a institucí a s jakými největšími překážkami se při plnění požadavků potýkají? → [KIQ2](analysis/KIQ2-Pripravenost-a-prekazky.md)
+3. **KIQ3:** Jak vypadá struktura nabídky na českém trhu bezpečnostních služeb a kdo jsou klíčoví dodavatelé/hráči na trhu? → [KIQ3](analysis/KIQ3-Struktura-trhu-a-hraci.md)
+4. **KIQ4:** Jaké nové byznysové a partnerské modely (např. CISO as a Service, sdílené SOC, konsolidace trhu) se na trhu objevují v reakci na novou regulaci? → [KIQ4](analysis/KIQ4-Nove-byznysove-modely.md)
+5. *(KIQ5 — volitelné / nepoužito)*
+
+---
+
+## Výchozí zdroje dat a informací
+| # | Zdroj | Odkaz | KIQ | Stav zpracování |
+|---|---|---|---|---|
+| 1 | NÚKIB – Portál k NIS2 a nový zákon o kybernetické bezpečnosti | https://portal.nukib.gov.cz | KIQ1, KIQ2 | `[ ]` |
+| 2 | ENISA – European Union Agency for Cybersecurity | https://www.enisa.europa.eu | KIQ3 | `[ ]` |
+| 3 | Články, studie a služby poradenských společností (PwC, Deloitte) | https://www.pwc.com/cz/cs, https://www.deloitte.com/cz-sk/cs.html | KIQ2, KIQ3, KIQ4 | `[ ]` |
+| 4 | Analýza trhu poskytovatelů implementace směrnice NIS 2 v ČR (VŠKP VŠE) | https://vskp.vse.cz/96381 | KIQ1, KIQ3, KIQ4 | `[ ]` |
+| 5 | *Doplnit další primární zdroje (e-Sbírka, výroční zprávy, NÚKIB Zpráva o stavu KB ČR aj.)* | — | — | `[ ]` |
+
+---
+
+## Rozpočet rozsahu (8–12 stran summary bez citací a zdrojů)
+- **Executive Summary (BLUF) + Metodika & Zpravodajský cyklus:** ~1,5 strany
+- **KIQ1 — Legislativa, povinnosti a dotčené sektory:** ~2,0 strany
+- **KIQ2 — Připravenost firem a bariéry implementace:** ~2,0 strany
+- **KIQ3 — Struktura trhu a klíčoví hráči v ČR:** ~2,5 strany
+- **KIQ4 — Nové byznysové a partnerské modely + výhled trhu:** ~2,0 strany
+- **Doporučení pro management a analytiky trhu:** ~1,0 strana
+- *(Celkem ~10–11 stran čistého textu + přehledné tabulky a grafy)*
+
+## Checklist
+- [x] Schválené téma, KIT, KIQ1–KIQ4 a základní zdroje
+- [x] Založen týmový CI Case Vault, LaTeX šablona a Git repozitář
+- [ ] Rozdělit KIQ1–KIQ4 mezi členy týmu
+- [ ] Ověřit aktuální legislativní stav nZKB / NIS2 v ČR (NÚKIB / e-Sbírka) → `sources/` & `raw/`
+- [ ] Zpracovat výchozí zdroje (NÚKIB, ENISA, PwC, Deloitte, VŠKP) a doplnit primární data o českých dodavatelích
+- [ ] Vyplnit profily klíčových hráčů trhu v `entities/`
+- [ ] Dokončit analytické soubory `analysis/KIQ1–KIQ4`
+- [ ] Sestavit 8–12stránkové summary v `report/main.tex` + `report/reference.bib`
+- [ ] Připravit prezentaci do `presentation/` (rozdělení mluvených částí pro všechny 4 členy)
+- [ ] Odevzdat do Moodle do **9. 12. 2026 (23:59)**
