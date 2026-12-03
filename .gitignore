@@ -23,3 +23,5 @@ desktop.ini
 *.run.xml
 *.synctex.gz
 *.toc
+*.xmpi
+report/main.pdf

@@ -10,7 +10,7 @@
 ## Členové týmu
 | Role / Člen | Jméno a příjmení | E-mail | Navrhovaný hlavní blok (KIQ) |
 |---|---|---|---|
-| Člen 1 | Martin Indra | `indm01@vse.cz` | *TBD* |
+| Člen 1 | Martin Indra | `indm01@vse.cz` | **KIQ3** (Struktura trhu a klíčoví hráči) |
 | Člen 2 | Adam Vařil | `vara08@vse.cz` | *TBD* |
 | Člen 3 | Filip Kováč | `kovf05@vse.cz` | *TBD* |
 | Člen 4 | Daniel Petr | `petd19@vse.cz` | *TBD* |
@@ -35,11 +35,11 @@
 ## Výchozí zdroje dat a informací
 | # | Zdroj | Odkaz | KIQ | Stav zpracování |
 |---|---|---|---|---|
-| 1 | NÚKIB – Portál k NIS2 a nový zákon o kybernetické bezpečnosti | https://portal.nukib.gov.cz | KIQ1, KIQ2 | `[ ]` |
-| 2 | ENISA – European Union Agency for Cybersecurity | https://www.enisa.europa.eu | KIQ3 | `[ ]` |
-| 3 | Články, studie a služby poradenských společností (PwC, Deloitte) | https://www.pwc.com/cz/cs, https://www.deloitte.com/cz-sk/cs.html | KIQ2, KIQ3, KIQ4 | `[ ]` |
-| 4 | Analýza trhu poskytovatelů implementace směrnice NIS 2 v ČR (VŠKP VŠE) | https://vskp.vse.cz/96381 | KIQ1, KIQ3, KIQ4 | `[ ]` |
-| 5 | *Doplnit další primární zdroje (e-Sbírka, výroční zprávy, NÚKIB Zpráva o stavu KB ČR aj.)* | — | — | `[ ]` |
+| 1 | NÚKIB – Portál k NIS2 a nový zákon o kybernetické bezpečnosti | https://portal.nukib.gov.cz | KIQ1, KIQ2, KIQ3 | `[x]` (ZSKB 2025, Zpráva o činnosti 2025, Manuál v1.1, RIA 759) |
+| 2 | ENISA – European Union Agency for Cybersecurity | https://www.enisa.europa.eu | KIQ3 | `[x]` (NIS Investments 2025 Main Report) |
+| 3 | Články, studie a služby poradenských společností (PwC, Deloitte, EY, KPMG) | https://www.pwc.com/cz/cs, https://www.deloitte.com/cz-sk/cs.html | KIQ2, KIQ3, KIQ4 | `[x]` (PwC GDTI 2025, Deloitte NIS2/GFC, EY, KPMG) |
+| 4 | Analýza trhu poskytovatelů implementace směrnice NIS 2 v ČR (VŠKP VŠE) | https://vskp.vse.cz/96381 | KIQ1, KIQ3, KIQ4 | `[x]` (Bartůňková, 2025 — staženo v `raw/`) |
+| 5 | Primární data českých MSSP/SOC, integrátorů a tech vendorů (Aricoma, O2, T-Mobile, Corpus, ESET, Whalebone, Gordic aj.) | viz `sources/` a `entities/` | KIQ3, KIQ4 | `[x]` (9 profilů v `entities/`, 15 PDF v `raw/`) |
 
 ---
 
@@ -62,8 +62,8 @@
 - [ ] Rozdělit KIQ1–KIQ4 mezi členy týmu
 - [ ] Ověřit aktuální legislativní stav nZKB / NIS2 v ČR (NÚKIB / e-Sbírka) → `sources/` & `raw/`
 - [ ] Zpracovat výchozí zdroje (NÚKIB, ENISA, PwC, Deloitte, VŠKP) a doplnit primární data o českých dodavatelích
-- [ ] Vyplnit profily klíčových hráčů trhu v `entities/`
-- [ ] Dokončit analytické soubory `analysis/KIQ1–KIQ4`
+- [x] Vyplnit profily klíčových hráčů trhu v `entities/` (9 profilů pro KIQ3)
+- [ ] Dokončit analytické soubory `analysis/KIQ1–KIQ4` (`KIQ3` hotovo; zbývají `KIQ1`, `KIQ2`, `KIQ4`)
 - [ ] Sestavit 8–12stránkové summary v `report/main.tex` + `report/reference.bib`
 - [ ] Připravit prezentaci do `presentation/` (rozdělení mluvených částí pro všechny 4 členy)
 - [ ] Odevzdat do Moodle do **9. 12. 2026 (23:59)**
