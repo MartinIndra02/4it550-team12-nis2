@@ -13,7 +13,7 @@
 | Člen 1 | Martin Indra | `indm01@vse.cz` | **KIQ3** (Struktura trhu a klíčoví hráči) |
 | Člen 2 | Adam Vařil | `vara08@vse.cz` | *TBD* |
 | Člen 3 | Filip Kováč | `kovf05@vse.cz` | *TBD* |
-| Člen 4 | Daniel Petr | `petd19@vse.cz` | *TBD* |
+| Člen 4 | Daniel Petr | `petd19@vse.cz` | **KIQ1** (Regulatorní povinnosti a sektory) |
 
 ---
 
@@ -60,7 +60,7 @@
 - [x] Schválené téma, KIT, KIQ1–KIQ4 a základní zdroje
 - [x] Založen týmový CI Case Vault, LaTeX šablona a Git repozitář
 - [ ] Rozdělit KIQ1–KIQ4 mezi členy týmu
-- [ ] Ověřit aktuální legislativní stav nZKB / NIS2 v ČR (NÚKIB / e-Sbírka) → `sources/` & `raw/`
+- [x] Ověřit aktuální legislativní stav nZKB / NIS2 v ČR (NÚKIB / e-Sbírka) → `sources/` & `raw/`
 - [ ] Zpracovat výchozí zdroje (NÚKIB, ENISA, PwC, Deloitte, VŠKP) a doplnit primární data o českých dodavatelích
 - [x] Vyplnit profily klíčových hráčů trhu v `entities/` (9 profilů pro KIQ3)
 - [ ] Dokončit analytické soubory `analysis/KIQ1–KIQ4` (`KIQ3` hotovo; zbývají `KIQ1`, `KIQ2`, `KIQ4`)
