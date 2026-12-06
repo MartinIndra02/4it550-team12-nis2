@@ -10,6 +10,8 @@
   - Vyhláška č. 409/2025 Sb., o bezpečnostních opatřeních (vyšší režim): https://www.e-sbirka.cz/sb/2025/409
   - Vyhláška č. 410/2025 Sb., o bezpečnostních opatřeních (nižší režim): https://www.e-sbirka.cz/sb/2025/410
   - Portál NÚKIB (metodiky, registrace, hlášení): https://portal.nukib.gov.cz
+  - NÚKIB — Informace o kontrolní a sankční praxi (odpověď č. 2026/24 dle zák. č. 106/1999 Sb., 8. 10. 2026): https://nukib.gov.cz/download/uredni_deska/odpovedi_106/2026_24_Informace-o-kontrolni-a-sankcni-praxi-NUKIB-v-oblasti-KB.pdf
+  - Sedláková Legal — přehled lhůt a registrací u NÚKIB (červen 2026): https://www.sedlakovalegal.cz/zakon-o-kyberneticke-bezpecnosti-lhuty
 - **Lokální archiv (`raw/`):**
   - `raw/NUKIB-Zprava-o-stavu-KB-CR-2025.pdf` (zejm. str. 10, 38–42, 52)
   - `raw/NUKIB-Zprava-o-cinnosti-2025.pdf` (zejm. str. 6, 9–10, 15, 20–21)
