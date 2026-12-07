@@ -1,3 +1,41 @@
 \section{Nové byznysové a partnerské modely v reakci na NIS2 (KIQ4)}
 \label{sec:kiq4}
-% Podklad: analysis/KIQ4-Nove-byznysove-modely.md
+
+Rozšíření regulace na 5~768 registrovaných subjektů (k~červnu 2026, z~toho 73,7~\% v~nižším režimu) při nedostatku specialistů a~vysoké ceně zakázkového dohledu mění způsob, jakým se bezpečnost v~Česku nakupuje \cite{sedlakova2026registrace,o2_cenik_sec_2022}. V~EU klesl podíl interních bezpečnostních specialistů na minimum 10,6~\% IT úvazků a~rozpočty se přesouvají k~technologiím a~řízeným službám \cite{enisa2026nisinvestments}; v~Česku řeší nedostatek lidí outsourcingem 59~\% organizací \cite{nukib2026zprava2025}. Trh se proto odklání od individuálních zakázek účtovaných po dnech ke čtyřem škálovatelným modelům.
+
+\subsection{Sdílené role, řízený dohled a~mezioborové aliance}
+
+Prvním modelem je externí role manažera kybernetické bezpečnosti (\emph{CISO as a~Service}, vCISO). Zatímco vyšší režim (vyhláška č.~409/2025~Sb.) vyžaduje oddělené role s~tříletou praxí, nižší režim (vyhláška č.~410/2025~Sb.) umožňuje jedinou pověřenou osobu bez podmínky praxe, kterou lze smluvně sdílet či outsourcovat \cite{vyhlaska409_2025,vyhlaska410_2025,nukib2026manual}. Paušální vCISO v~Česku nabízejí poradenské firmy (BDO \emph{CISOaaS}, Deloitte \emph{vCISO}), telco divize i~IT dodavatelé jako Seyfor \cite{bdo2026cisoaas,deloitte2026vciso,bartunkova2025nis2trh}. Osobní odpovědnost vedení a~riziko zákazu funkce (§~58 zákona č.~264/2025~Sb.) však na externistu přenést nelze \cite{zakon264_2025}.
+
+Druhou proměnou je dvoukolejný rozvoj sdíleného dohledu. Ve středních firmách nahrazují drahý zakázkový SOC předplatné balíčky řízené detekce a~reakce (MDR/XDR), například \emph{ESET MDR}, \emph{Aricoma MDR} (nad Cynet360) či \emph{T-Mobile Magenta Security Shield} \cite{aricoma_cdc_2025,eset2026trzby,tmobile_soc2_2025}. Poptávka po těchto službách zvedla české tržby ESETu v~roce 2025 o~třetinu nad 836~mil.~Kč \cite{eset2026trzby}. Škálování dále urychluje automatizace: v~květnu 2026 oznámil ESET investici 40~mil.~EUR do vlastních AI modelů a~nové generace AI SOC cílící přímo na střední a~menší podniky \cite{eset2026ai_soc}.
+
+Ve veřejném sektoru a~zdravotnictví, kde 92~\% institucí brzdí platové stropy \cite{nukib2026zprava2025}, vznikají nekomerční sdílené platformy. Komunitní iniciativa \emph{Hospital SOC (hSOC)} sdružení CESNET (s~podporou MZČR) propojovala k~prosinci 2026 již 84 subjektů a~23 nemocnic v~zabezpečené síti \texttt{hSOC-VRF} \cite{cesnet2026hsoc}. Na krajské úrovni slouží jako sdílený SOC například Kybernetické operační centrum Jihomoravského kraje, které centrálním EDR dohledem chrání krajské nemocnice i~záchrannou službu \cite{jmk_koc}. Technické projekty veřejné správy má podpořit 120.~výzva IROP (1,798~mld.~Kč); k~6.~prosinci 2026 však bylo vyčerpáno jen 19,1~\% (41 žádostí za 344~mil.~Kč), takže MMR prodloužilo příjem do 17.~června 2027 \cite{irop2026vyzva120,irop2026prodlouzeni}.
+
+Třetím trendem jsou mezioborové aliance a~produktizované GRC (\uv{NIS2-in-a-box}). Aliance \emph{NIS2READY} spojuje firmy Cisco, KPMG, Soitron, ALEF~NULA, enovation a~advokátní kancelář eLegal; aliance \emph{All4Cyber} sdružuje šest českých a~slovenských specialistů (Antesto, CNS, DATASYS, DATRON, IdStory, TeskaLabs) \cite{nis2ready2024aktualne,all4cyber2026}. Advokátní kanceláře (např. HAVEL~\&~PARTNERS) doplňují technologické partnery krizovou 24/7 hotline, zatímco na úřadech a~obcích produktizuje dokumentaci a~řízení rizik software GORDIC~CSA \cite{havel_partners_nis2,gordic_csa_2026}. Přehled shrnuje tabulka~\ref{tab:kiq4-modely}.
+
+\begin{table}[H]
+\centering
+\caption{Přehled nových byznysových modelů, jejich udržitelnosti a~vhodnosti pro segmenty v~ČR}
+\label{tab:kiq4-modely}
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{P{2.5cm} P{3.2cm} P{2.6cm} L}
+\toprule
+\textbf{Byznysový model} & \textbf{Ověřené příklady v~ČR} & \textbf{Cílový segment} & \textbf{Udržitelnost a~hlavní riziko pro management} \\
+\midrule
+CISO as a~Service (vCISO) & BDO \emph{CISOaaS}, Deloitte \emph{vCISO}, T-Business, Seyfor & Střední firmy (nižší režim), ORP & Vysoká (opakovaná roční správa); nelze přenést osobní odpovědnost vedení (§~58 ZKB). \\
+Produktizované MDR a~AI SOC & \emph{ESET MDR} (+ AI SOC), \emph{Aricoma MDR}, \emph{T-Mobile Shield} & Střední podniky (50--249 zam.) & Vysoká (předvídatelný OPEX, škálování); slabší pokrytí specifických průmyslových OT sítí. \\
+Veřejné a~komunitní sdílené SOC & \emph{CESNET hSOC} (23 nemocnic), \emph{JMK KOC}, podpora IROP & Nemocnice, kraje, 205 ORP & Vysoká při krajské/sektorové podpoře; pomalá absorpce dotací (19,1~\% u~120.~výzvy IROP). \\
+Aliance a~SaaS GRC (\uv{NIS2-in-a-box}) & \emph{NIS2READY}, \emph{All4Cyber}, \emph{GORDIC CSA}, \emph{HAVEL \& PARTNERS} & Veřejná správa, mid-market i~enterprise & SaaS GRC dlouhodobě udržitelný; šablonové balíčky bez technické detekce a~volné aliance bez SLA jsou zranitelné. \\
+Platformní M\&A vs. produktový kapitál & Aricoma/KKCG (KOSTAX), Whalebone, Safetica; varování: Thein $\to$ Alintrust & Velcí integrátoři a~exportní výrobci & Selektivní; rozhoduje integrace týmů a~finanční stabilita, nikoli dluhové skupování firem. \\
+\bottomrule
+\end{tabularx}
+\par\vspace{1mm}
+{\scriptsize \emph{Zdroj: Vlastní zpracování dle \cite{bdo2026cisoaas,deloitte2026vciso,eset2026ai_soc,cesnet2026hsoc,jmk_koc,irop2026vyzva120,all4cyber2026,nis2ready2024aktualne,kkcg_aricoma_kostax_2026,channeltrends_alintrust_2026}.}}
+\end{table}
+
+\subsection{Konsolidace trhu, volba modelu a~výhled do roku 2028}
+
+Vlna NIS2 urychlila selektivní konsolidaci. Skupina Aricoma (KKCG) po sloučení AUTOCONT a~AEC (2023) kupuje regionální IT firmy (Datron 2025, KOSTAX 2026) pro křížový prodej dohledových služeb \cite{lupa_aricoma_2023,kkcg_aricoma_kostax_2026}. Naopak rozpad zadlužené IT větve skupiny Thein si v~únoru 2026 vynutil rebranding \emph{Thein Security} na Alintrust pod fondem J\&T \cite{channeltrends_alintrust_2026}. Růstový kapitál proto směřuje spíše do škálovatelných lokálních produktů -- Whalebone (13,35~mil.~EUR, lídr DNS4EU), Safetica (4~mil.~USD) a~AI investice ESETu \cite{whalebone2025seriesb,whalebone2025dns4eu,safetica2025investice,eset2026ai_soc}.
+
+Po uplynutí roční lhůty pro zavedení opatření (přelom 2026/2027) zůstanou dlouhodobě udržitelné modely s~opakovanou provozní hodnotou: MDR/AI SOC, průběžné SaaS GRC, cyklický vCISO a~sdílená veřejná dohledová centra. Naopak čistě šablonové balíčky (\uv{papírový soulad} kolem 800~tis.~Kč \cite{bartunkova2025nis2trh}) a~volné marketingové aliance bez jasného smluvního SLA ztratí po kontrolách NÚKIB relevanci. Pro volbu \emph{build vs. buy} z~analýzy plynou tři doporučení: velké podniky ve vyšším režimu by měly zvolit hybridní (\emph{co-managed}) model s~interním garantem pro klíčové a~OT sítě a~externím 24/7 SOC i~auditorem; střední firmy v~nižším režimu kombinaci interní pověřené osoby se standardizovaným MDR a~vCISO; samosprávy (205 ORP) a~nemocnice sdílené platformy (\emph{hSOC}, krajská KOC), SaaS GRC a~prodloužené výzvy IROP (realizace do roku 2029). V~letech 2026--2028 se těžiště trhu přesune z~jednorázového poradenství k~předplatným řízeným službám, AI automatizaci a~finančně stabilním auditovaným dodavatelům.

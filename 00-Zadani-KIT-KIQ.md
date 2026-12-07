@@ -12,7 +12,7 @@
 |---|---|---|---|
 | Člen 1 | Martin Indra | `indm01@vse.cz` | **KIQ3** (Struktura trhu a klíčoví hráči) |
 | Člen 2 | Adam Vařil | `vara08@vse.cz` | **KIQ2** (Připravenost a překážky) |
-| Člen 3 | Filip Kováč | `kovf05@vse.cz` | *TBD* |
+| Člen 3 | Filip Kováč | `kovf05@vse.cz` | **KIQ4** (Nové byznysové a partnerské modely) |
 | Člen 4 | Daniel Petr | `petd19@vse.cz` | **KIQ1** (Regulatorní povinnosti a sektory) |
 
 ---
@@ -59,11 +59,11 @@
 ## Checklist
 - [x] Schválené téma, KIT, KIQ1–KIQ4 a základní zdroje
 - [x] Založen týmový CI Case Vault, LaTeX šablona a Git repozitář
-- [ ] Rozdělit KIQ1–KIQ4 mezi členy týmu
+- [x] Rozdělit KIQ1–KIQ4 mezi členy týmu
 - [x] Ověřit aktuální legislativní stav nZKB / NIS2 v ČR (NÚKIB / e-Sbírka) → `sources/` & `raw/`
-- [ ] Zpracovat výchozí zdroje (NÚKIB, ENISA, PwC, Deloitte, VŠKP) a doplnit primární data o českých dodavatelích
+- [x] Zpracovat výchozí zdroje (NÚKIB, ENISA, PwC, Deloitte, VŠKP) a doplnit primární data o českých dodavatelích
 - [x] Vyplnit profily klíčových hráčů trhu v `entities/` (9 profilů pro KIQ3)
-- [ ] Dokončit analytické soubory `analysis/KIQ1–KIQ4` (`KIQ1`, `KIQ2`, `KIQ3` hotovo; zbývá `KIQ4`)
+- [x] Dokončit analytické soubory `analysis/KIQ1–KIQ4` (`KIQ1`, `KIQ2`, `KIQ3`, `KIQ4` hotovo)
 - [ ] Sestavit 8–12stránkové summary v `report/main.tex` + `report/reference.bib`
 - [ ] Připravit prezentaci do `presentation/` (rozdělení mluvených částí pro všechny 4 členy)
 - [ ] Odevzdat do Moodle do **9. 12. 2026 (23:59)**
