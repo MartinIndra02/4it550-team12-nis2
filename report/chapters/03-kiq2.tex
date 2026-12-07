@@ -1,3 +1,44 @@
 \section{Připravenost českých organizací a hlavní překážky (KIQ2)}
 \label{sec:kiq2}
-% Podklad: analysis/KIQ2-Pripravenost-a-prekazky.md
+
+Přestože nový zákon č.~264/2025~Sb. od listopadu 2025 rozšířil povinnosti v~oblasti kybernetické bezpečnosti na více než šest tisíc organizací, jejich skutečná připravenost zůstává poměrně nízká. K~8.~únoru 2026 se na Portálu NÚKIB registrovalo 4~825 subjektů, tedy přibližně 80~\% očekávaného počtu. Podle průzkumu ESET a~Median je však plně připraveno pouze 8~\% českých firem, 45~\% stále neví, do jakého režimu zákona spadá, a~třetina nemá stanovený plán zavádění opatření \cite{nukib2026ohlaseni,eset2026median_zkb}. Zajímavý je také rozdíl mezi vnímáním vlastní bezpečnosti a~skutečností. Přestože se 63~\% firem považuje za kyberneticky odolné, 36~\% už kvůli útoku přišlo o~data a~pouze 32~\% má zálohy zabezpečené proti vyděračskému softwaru \cite{eset2026median_data}.
+
+\subsection{Rozdíly v připravenosti podle velikosti firem a sektorů}
+
+Největší nedostatky v~připravenosti se podle ČSÚ objevují především u~středních firem s~50--249 zaměstnanci. Zatímco velké podniky mají bezpečnostní dokumentaci v~82~\% případů, dvoufázové ověřování využívá 75,4~\% a~povinná školení zajišťuje 71~\% z~nich, u~středních firem jsou tyto hodnoty výrazně nižší: 46~\%, 48,3~\% a~43~\%. V~evropském srovnání Česko zaostává zejména v~bezpečnostním monitoringu (33~\% oproti 45~\% v~EU27). Kybernetický incident navíc během sledovaného roku zasáhl 27~\% českých podniků, což je pátý nejvyšší podíl v~EU. Zvýšení investic do bezpečnosti plánuje pouze 42~\% českých firem oproti 60~\% celosvětově \cite{csu2025ict2024,pwc_cz_gdti}.
+
+Rozdíly jsou patrné také mezi jednotlivými sektory. Nejlepší situace je ve finančnictví, kde považuje svůj bezpečnostní rozpočet za dostatečný 81~\% institucí. V~průmyslu a~energetice navýšilo rozpočet 68~\% organizací. Naopak veřejná správa a~zdravotnictví patří podle ENISA mezi rizikovější oblasti. Veřejný sektor je častým cílem útoků, přesto více než polovina organizací v~roce 2025 nezvýšila výdaje na bezpečnost. Podíl útoků přes dodavatele navíc vzrostl z~2~\% na 10~\%. Ve zdravotnictví mohou útoky výrazně omezit běžný provoz, jak ukázal například případ Nemocnice Nymburk v~roce 2025 \cite{nukib2026zprava2025,enisa2026nis360}.
+
+NÚKIB proto rozlišuje také povinnosti jednotlivých samospráv. Kraje spadají do vyššího režimu, zatímco 205 obcí s~rozšířenou působností do mírnějšího nižšího režimu. Menší obce nejsou přímo regulovány novým zákonem, při správě informačních systémů veřejné správy však musí zavádět přiměřená bezpečnostní opatření pod dohledem Digitální a~informační agentury \cite{nukib2026obce,nukib2026isvs}.
+
+\begin{table}[H]
+\centering
+\caption{Srovnání připravenosti a hlavních slabin vybraných segmentů v ČR (2024--2026)}
+\label{tab:kiq2-segmenty}
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{P{2.7cm} P{2.4cm} P{3.6cm} L}
+\toprule
+\textbf{Segment organizací} & \textbf{Výchozí úroveň} & \textbf{Klíčová ověřená čísla} & \textbf{Hlavní zjištěná překážka} \\
+\midrule
+Velké podniky (250+ zam.) & Vyšší základ & 82~\% dokumentace, 75,4~\% dvoufázové ověřování, 71~\% povinné školení; 48~\% zažilo incident & Provozní omezení a~zastaralé výrobní systémy (29~\% v~EU), regulatorní složitost (25~\%). \\
+Střední firmy (50--249 zam.) & Zásadní mezera & 46~\% dokumentace, 43~\% povinné školení, 48,3~\% dvoufázové ověřování; 35~\% zažilo incident & Nedostatek rozpočtu i~odborníků (shodně 27~\% u~menších firem v~EU), riziko formálního plnění požadavků. \\
+Veřejná správa a~obce s~rozšířenou působností & Nízká / riziková zóna & 92~\% naráží na platové bariéry, 10~\% útoků přes dodavatele; fluktuace NÚKIB cca~10~\% & Tabulkové platy, závislost na externích dodavatelích, opožděné záplatování. \\
+Zdravotnictví a~nemocnice & Nerovnoměrná / riziková zóna & Přes 50~\% poskytovatelů v~EU neeviduje všechna aktiva; 34 projektů z~fondů EU (926~mil.~Kč) & Nedostatek financí a~lidí, zastaralé lékařské přístroje, vysoký dopad výpadků. \\
+\bottomrule
+\end{tabularx}
+\par\vspace{1mm}
+{\scriptsize \emph{Zdroj: Vlastní zpracování dle \cite{csu2025ict2024,nukib2026zprava2025,nku2026digitalizace,enisa2026nisinvestments,enisa2026nis360}.}}
+\end{table}
+
+\subsection{Hlavní překážky implementace a přelévání poptávky na trh}
+
+Jednou z~hlavních překážek zavádění nových požadavků je nedostatek kvalifikovaných pracovníků. V~EU chybí přibližně 299~tisíc specialistů na kybernetickou bezpečnost a~problémy s~náborem má 76~\% organizací. V~Česku situaci komplikuje především nízké finanční ohodnocení, které jako překážku uvádí 75~\% organizací a~dokonce 92~\% subjektů veřejného sektoru. Ani NÚKIB se nevyhnul problémům s~udržením zaměstnanců, jeho fluktuace dosahovala přibližně 10~\%. Organizace proto často nahrazují chybějící odborníky externími dodavateli \cite{enisa2026nisinvestments,nukib2026zprava2025,nku2026digitalizace}.
+
+Dalším problémem jsou omezené rozpočty a~nejistota ohledně nákladů. Nedostatečné financování označilo za překážku 46~\% českých organizací, přičemž 51~\% z~nich nedokáže ani odhadnout potřebné navýšení. Náklady na implementaci se přitom mohou pohybovat od desítek tisíc až po desítky milionů korun \cite{nukib2026zprava2025,bartunkova2025nis2trh}.
+
+Situaci komplikuje také technická náročnost. Především průmyslové podniky využívají starší výrobní a~řídicí systémy, jejichž modernizace může narušit běžný provoz. V~EU navíc 51~\% malých a~středních podniků opravuje kritické bezpečnostní chyby déle než tři měsíce a~63~\% během posledního roku neprovedlo žádné bezpečnostní testování \cite{enisa2026nisinvestments}.
+
+Některé organizace se zároveň soustředí spíše na formální splnění požadavků než na skutečné zvýšení bezpečnosti. Antivirus nebo certifikace ISO~27001 samy o~sobě nezaručují splnění všech povinností, například hlášení incidentů NÚKIB nebo zabezpečení výrobních sítí. Kontroly regulátora opakovaně odhalují nedostatky v~analýze rizik, vícefaktorovém ověřování, testování záloh a~řízení dodavatelů \cite{bartunkova2025nis2trh,nukib2026zprava2025}.
+
+Z~uvedených údajů vyplývá, že české organizace vstupují do období nových zákonných povinností s~rozdílnou úrovní připravenosti. Nedostatek odborníků, financí a~technických kapacit vede stále více firem k~využívání externích služeb. Outsourcingem řeší nedostatek specialistů již 59~\% organizací. Tento vývoj zároveň podporuje poptávku po externích bezpečnostních službách na českém trhu, kterému se věnuje následující kapitola~\ref{sec:kiq3} \cite{nukib2026zprava2025}.

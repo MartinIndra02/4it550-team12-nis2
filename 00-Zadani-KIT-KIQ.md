@@ -11,7 +11,7 @@
 | Role / Člen | Jméno a příjmení | E-mail | Navrhovaný hlavní blok (KIQ) |
 |---|---|---|---|
 | Člen 1 | Martin Indra | `indm01@vse.cz` | **KIQ3** (Struktura trhu a klíčoví hráči) |
-| Člen 2 | Adam Vařil | `vara08@vse.cz` | *TBD* |
+| Člen 2 | Adam Vařil | `vara08@vse.cz` | **KIQ2** (Připravenost a překážky) |
 | Člen 3 | Filip Kováč | `kovf05@vse.cz` | *TBD* |
 | Člen 4 | Daniel Petr | `petd19@vse.cz` | **KIQ1** (Regulatorní povinnosti a sektory) |
 
@@ -63,7 +63,7 @@
 - [x] Ověřit aktuální legislativní stav nZKB / NIS2 v ČR (NÚKIB / e-Sbírka) → `sources/` & `raw/`
 - [ ] Zpracovat výchozí zdroje (NÚKIB, ENISA, PwC, Deloitte, VŠKP) a doplnit primární data o českých dodavatelích
 - [x] Vyplnit profily klíčových hráčů trhu v `entities/` (9 profilů pro KIQ3)
-- [ ] Dokončit analytické soubory `analysis/KIQ1–KIQ4` (`KIQ1`, `KIQ3` hotovo; zbývají `KIQ2`, `KIQ4`)
+- [ ] Dokončit analytické soubory `analysis/KIQ1–KIQ4` (`KIQ1`, `KIQ2`, `KIQ3` hotovo; zbývá `KIQ4`)
 - [ ] Sestavit 8–12stránkové summary v `report/main.tex` + `report/reference.bib`
 - [ ] Připravit prezentaci do `presentation/` (rozdělení mluvených částí pro všechny 4 členy)
 - [ ] Odevzdat do Moodle do **9. 12. 2026 (23:59)**
