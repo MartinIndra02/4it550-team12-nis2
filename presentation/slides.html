@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trh kybernetické bezpečnosti v ČR a NIS2 — TEAM12</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --tint: #F4F6F9;
+      --ink: #111827;
+      --ink-2: #374151;
+      --muted: #6B7280;
+      --line: #E5E7EB;
+      --navy: #162447;
+      --red: #B91C1C;
+      --slide-w: 1280px;
+      --slide-h: 720px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: #D1D5DB;
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.42;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      position: fixed;
+      top: 14px;
+      right: 18px;
+      z-index: 100;
+      display: flex;
+      gap: 8px;
+      background: rgba(17, 24, 39, 0.9);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #F9FAFB;
+    }
+    .toolbar button {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #F9FAFB;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .toolbar button:hover { background: rgba(255,255,255,0.14); }
+    .toolbar .hint { color: #9CA3AF; display: flex; align-items: center; padding: 0 4px; }
+
+    .deck {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 36px 24px 64px;
+    }
+
+    .slide {
+      width: var(--slide-w);
+      height: var(--slide-h);
+      background: var(--bg);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 54px 72px 32px;
+      box-shadow: 0 12px 32px rgba(17, 24, 39, 0.12);
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    /* Presentation mode */
+    body.present { background: #111827; overflow: hidden; }
+    body.present .deck { padding: 0; gap: 0; width: 100vw; height: 100vh; justify-content: center; align-items: center; }
+    body.present .slide { display: none; box-shadow: none; transform-origin: center center; }
+    body.present .slide.active { display: flex; }
+
+    /* Headings */
+    h2 {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      color: var(--navy);
+      margin-bottom: 34px;
+    }
+
+    h3 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    /* Clean bullets */
+    ul.pts {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    ul.pts li {
+      position: relative;
+      padding-left: 24px;
+      font-size: 21px;
+      color: var(--ink-2);
+      line-height: 1.42;
+    }
+
+    ul.pts li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 12px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--navy);
+    }
+
+    ul.pts.red li::before { background: var(--red); }
+
+    ul.pts li strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .ftr {
+      margin-top: auto;
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 24px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .ftr .pg {
+      font-weight: 600;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       SLIDE 1: COVER
+    ============================================================ */
+    .slide.cover {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 68px 80px 52px;
+      justify-content: space-between;
+    }
+
+    .cover-top {
+      font-size: 18px;
+      color: #CBD5E1;
+      font-weight: 500;
+    }
+
+    .cover-main {
+      max-width: 980px;
+    }
+
+    .cover-main h1 {
+      font-size: 58px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: #FFFFFF;
+      margin-bottom: 24px;
+    }
+
+    .cover-main p {
+      font-size: 24px;
+      color: #CBD5E1;
+      line-height: 1.45;
+      max-width: 820px;
+    }
+
+    .cover-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 18px;
+      color: #E2E8F0;
+    }
+
+    /* ============================================================
+       TWO-COLUMN LAYOUTS (SLIDES 2, 3, 10)
+    ============================================================ */
+    .cols-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      flex: 1;
+      align-content: start;
+    }
+
+    .col-divider {
+      padding-left: 48px;
+      border-left: 1px solid var(--line);
+    }
+
+    .regime-head {
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--navy);
+    }
+
+    .regime-head.muted { border-bottom-color: var(--muted); }
+
+    .regime-num {
+      font-size: 52px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--navy);
+      margin-top: 6px;
+    }
+
+    .regime-head.muted .regime-num { color: var(--ink-2); }
+
+    .regime-sub {
+      font-size: 18px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ============================================================
+       SLIDE 5: CHART + 3 BIG NUMBERS
+    ============================================================ */
+    .chart-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    .bottom-nums {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+      padding-top: 20px;
+      margin-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .bn-item {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .bn-val {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .bn-val.red { color: var(--red); }
+
+    .bn-txt {
+      font-size: 17px;
+      color: var(--ink-2);
+      line-height: 1.35;
+    }
+
+    /* ============================================================
+       SLIDE 6: BIG NUMBER + BULLET ROWS
+    ============================================================ */
+    .stat-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      margin: auto 0;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      align-items: baseline;
+      gap: 36px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stat-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .sr-num {
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .sr-num.red { color: var(--red); }
+
+    .sr-txt {
+      font-size: 21px;
+      color: var(--ink-2);
+      line-height: 1.4;
+    }
+
+    .sr-txt strong { color: var(--ink); font-weight: 600; }
+
+    /* ============================================================
+       SLIDE 7: CLEAN READABLE TABLE
+    ============================================================ */
+    table.clean {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+    }
+
+    table.clean th {
+      text-align: left;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 10px 18px 14px 0;
+      border-bottom: 2px solid var(--navy);
+    }
+
+    table.clean td {
+      font-size: 18px;
+      color: var(--ink-2);
+      padding: 20px 18px 20px 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      line-height: 1.38;
+    }
+
+    table.clean td:first-child {
+      font-weight: 700;
+      color: var(--navy);
+      width: 23%;
+    }
+
+    table.clean td:nth-child(2) {
+      color: var(--ink);
+      width: 41%;
+    }
+
+    table.clean tr:last-child td { border-bottom: none; }
+
+    .table-note {
+      margin-top: 22px;
+      font-size: 18px;
+      color: var(--ink-2);
+    }
+    .table-note strong { color: var(--navy); }
+
+    /* ============================================================
+       SLIDE 8: HERO NUMBER LEFT + BULLETS RIGHT
+    ============================================================ */
+    .hero-split {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 64px;
+      flex: 1;
+      align-items: center;
+    }
+
+    .hero-box {
+      background: var(--tint);
+      padding: 36px 32px;
+      border-left: 5px solid var(--red);
+    }
+
+    .hero-box .big {
+      font-size: 52px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--red);
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+
+    .hero-box p {
+      font-size: 19px;
+      color: var(--ink-2);
+      line-height: 1.42;
+    }
+
+    /* ============================================================
+       SLIDE 10: TEAM BAR
+    ============================================================ */
+    .team-bar {
+      margin-top: auto;
+      padding: 20px 0 8px;
+      border-top: 2px solid var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 18px;
+      color: var(--ink-2);
+    }
+    .team-bar strong { color: var(--navy); }
+
+    /* Print / PDF */
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        background: #FFFFFF !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .toolbar { display: none !important; }
+      .deck { padding: 0 !important; gap: 0 !important; display: block !important; }
+      .slide {
+        display: flex !important;
+        width: 1280px !important;
+        height: 720px !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        transform: none !important;
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+      .slide:last-child { page-break-after: auto !important; break-after: auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <span class="hint" id="slideCounter">10 slidů</span>
+    <button type="button" id="togglePresent">Prezentovat (P)</button>
+    <button type="button" onclick="window.print()">Export PDF</button>
+  </div>
+
+  <main class="deck">
+
+    <!-- SLIDE 1: TITULNÍ -->
+    <section class="slide cover">
+      <div class="cover-top">4IT550 Competitive Intelligence · VŠE FIS · TEAM12</div>
+
+      <div class="cover-main">
+        <h1>Trh kybernetické bezpečnosti v ČR a nový zákon (NIS2)</h1>
+        <p>Dopady zákona č. 264/2025 Sb. na české organizace, jejich připravenost a nabídku bezpečnostních služeb</p>
+      </div>
+
+      <div class="cover-bottom">
+        <div>Martin Indra · Adam Vařil · Filip Kováč · Daniel Petr</div>
+        <div>16. prosince 2026</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: METODIKA A ZDROJE -->
+    <section class="slide">
+      <h2>Metodika a zdroje dat</h2>
+
+      <div class="content">
+        <div class="cols-2">
+          <div>
+            <h3>Z čeho vycházíme</h3>
+            <ul class="pts">
+              <li><strong>Legislativa:</strong> zákon č. 264/2025 Sb., vyhlášky č. 408–410/2025 Sb. a zpráva RIA.</li>
+              <li><strong>Veřejná data:</strong> NÚKIB (2025–2026), ČSÚ, NKÚ a evropská agentura ENISA.</li>
+              <li><strong>Tržní data:</strong> výroční zprávy a ceníky českých dodavatelů, VŠKP VŠE (2025).</li>
+              <li><strong>Archiv:</strong> 23 primárních dokumentů, 26 karet zdrojů a 9 profilů hráčů.</li>
+            </ul>
+          </div>
+
+          <div class="col-divider">
+            <h3>Ověřování a role AI</h3>
+            <ul class="pts">
+              <li><strong>Hodnocení zdrojů:</strong> Admiralty škála (A1–C3), oddělení faktů od interpretace.</li>
+              <li><strong>Přístup:</strong> srovnání poptávky regulovaných firem proti kapacitám a cenám trhu.</li>
+              <li><strong>Využití AI:</strong> podpora rešerše, strukturování a sazby; všechna čísla ručně ověřena v primárních PDF.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="ftr">
+        <div>Teritorialita: Česká republika · Období: listopad 2025 – prosinec 2026</div>
+        <div class="pg">2 / 10</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: DVA REŽIMY ZÁKONA -->
+    <section class="slide">
+      <h2>Zákon č. 264/2025 Sb.: ze stovek na 5 768 subjektů</h2>
+
+      <div class="content">
+        <div class="cols-2">
+          <div>
+            <div class="regime-head">
+              <h3>Vyšší režim (vyhl. 409/2025 Sb.)</h3>
+              <div class="regime-num">1 516 subjektů</div>
+              <div class="regime-sub">26,3 % registrovaných k červnu 2026</div>
+            </div>
+            <ul class="pts">
+              <li><strong>Řízení:</strong> formální ISMS, oddělené role s praxí min. 3 roky.</li>
+              <li><strong>Kontrola:</strong> nezávislý audit a pentesty min. 1× za 2 roky.</li>
+              <li><strong>Pokuty:</strong> až 250 mil. Kč nebo 2 % obratu + zákaz funkce vedení.</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="regime-head muted">
+              <h3>Nižší režim (vyhl. 410/2025 Sb.)</h3>
+              <div class="regime-num">4 252 subjektů</div>
+              <div class="regime-sub">73,7 % registrovaných k červnu 2026</div>
+            </div>
+            <ul class="pts">
+              <li><strong>Řízení:</strong> 5 povinných + 6 vyhodnotitelných opatření.</li>
+              <li><strong>Role:</strong> stačí 1 pověřená osoba — lze sdílet i outsourcovat.</li>
+              <li><strong>Pokuty:</strong> až 175 mil. Kč nebo 1,4 % obratu (bez povinného auditu).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="ftr">
+        <div>Zdroje: Zákon č. 264/2025 Sb.; vyhl. č. 408–410/2025 Sb.; NÚKIB (2026); data registrací k 6/2026</div>
+        <div class="pg">3 / 10</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: NEJTVRDĚJI ZASAŽENÉ SEKTORY -->
+    <section class="slide">
+      <h2>Které sektory zasahuje regulace nejtvrději</h2>
+
+      <div class="content" style="justify-content: center;">
+        <ul class="pts" style="gap: 28px;">
+          <li><strong>Zdravotnictví (21,5 % nižšího režimu):</strong> nejpočetnější sektor a častý terč ransomwaru (např. Nemocnice Nymburk 2025).</li>
+          <li><strong>Průmysl a automotive:</strong> sériová výroba aut spadá do vyššího režimu; problém jsou starší výrobní stroje (OT/SCADA) bez podpory.</li>
+          <li><strong>Veřejná správa a 205 ORP:</strong> plošné zařazení všech obcí s rozšířenou působností naráží na tabulkové platy.</li>
+          <li><strong>Dodavatelský řetězec:</strong> smluvní požadavky padají na subdodavatele, ale prověřování strategických dodavatelů bylo k září 2026 stále neaktivní.</li>
+        </ul>
+      </div>
+
+      <div class="ftr">
+        <div>Zdroje: Vyhl. č. 408/2025 Sb.; NÚKIB Zpráva o stavu KB ČR 2025 (2026); RIA tisk 759</div>
+        <div class="pg">4 / 10</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: PŘIPRAVENOST (ČISTÝ 2-BAROVÝ GRAF) -->
+    <section class="slide">
+      <h2>Střední firmy zaostávají za velkými o desítky procent</h2>
+
+      <div class="content">
+        <div class="chart-wrap">
+          <svg viewBox="0 0 1136 310" width="1136" height="310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Srovnání připravenosti velkých a středních firem v ČR">
+            <!-- Legend (strictly 2 series) -->
+            <rect x="360" y="6" width="16" height="14" fill="#162447"/>
+            <text x="384" y="19" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#111827">Velké firmy (250+ zaměstnanců)</text>
+            <rect x="680" y="6" width="16" height="14" fill="#64748B"/>
+            <text x="704" y="19" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#111827">Střední firmy (50–249 zaměstnanců)</text>
+
+            <!-- Grid -->
+            <line x1="360" y1="44" x2="360" y2="278" stroke="#111827" stroke-width="1.5"/>
+            <line x1="530" y1="44" x2="530" y2="278" stroke="#E5E7EB" stroke-width="1"/>
+            <line x1="700" y1="44" x2="700" y2="278" stroke="#E5E7EB" stroke-width="1"/>
+            <line x1="870" y1="44" x2="870" y2="278" stroke="#E5E7EB" stroke-width="1"/>
+            <line x1="1040" y1="44" x2="1040" y2="278" stroke="#E5E7EB" stroke-width="1"/>
+
+            <text x="360" y="302" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#6B7280">0 %</text>
+            <text x="530" y="302" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#6B7280">25 %</text>
+            <text x="700" y="302" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#6B7280">50 %</text>
+            <text x="870" y="302" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#6B7280">75 %</text>
+            <text x="1040" y="302" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#6B7280">100 %</text>
+
+            <!-- Row 1: Dokumentace -->
+            <text x="342" y="90" text-anchor="end" font-family="Inter, sans-serif" font-size="18" font-weight="600" fill="#111827">Bezpečnostní dokumentace</text>
+            <rect x="360" y="58" width="557.6" height="24" fill="#162447"/>
+            <text x="928" y="76" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#162447">82 %</text>
+            <rect x="360" y="88" width="312.8" height="24" fill="#64748B"/>
+            <text x="683" y="106" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#475569">46 %</text>
+
+            <!-- Row 2: MFA -->
+            <text x="342" y="168" text-anchor="end" font-family="Inter, sans-serif" font-size="18" font-weight="600" fill="#111827">Dvoufázové ověřování (MFA)</text>
+            <rect x="360" y="136" width="512.7" height="24" fill="#162447"/>
+            <text x="883" y="154" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#162447">75,4 %</text>
+            <rect x="360" y="166" width="328.4" height="24" fill="#64748B"/>
+            <text x="699" y="184" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#475569">48,3 %</text>
+
+            <!-- Row 3: Školení -->
+            <text x="342" y="246" text-anchor="end" font-family="Inter, sans-serif" font-size="18" font-weight="600" fill="#111827">Povinná školení</text>
+            <rect x="360" y="214" width="482.8" height="24" fill="#162447"/>
+            <text x="853" y="232" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#162447">71 %</text>
+            <rect x="360" y="244" width="292.4" height="24" fill="#64748B"/>
+            <text x="663" y="262" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#475569">43 %</text>
+          </svg>
+        </div>
+
+        <div class="bottom-nums">
+          <div class="bn-item">
+            <div class="bn-val red">8 %</div>
+            <div class="bn-txt">firem plně připraveno (45 % nezná režim)</div>
+          </div>
+          <div class="bn-item">
+            <div class="bn-val">33 %</div>
+            <div class="bn-txt">firem v ČR má monitoring (vs. 45 % v EU27)</div>
+          </div>
+          <div class="bn-item">
+            <div class="bn-val red">27 %</div>
+            <div class="bn-txt">firem zažilo incident (5. nejvíc v EU)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ftr">
+        <div>Zdroje: ČSÚ (2025, ICT v podnicích 2024); ESET / Median (2026)</div>
+        <div class="pg">5 / 10</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: HLAVNÍ PŘEKÁŽKY -->
+    <section class="slide">
+      <h2>Hlavní překážky: lidé, peníze a zastaralé systémy</h2>
+
+      <div class="content">
+        <div class="stat-rows">
+          <div class="stat-row">
+            <div class="sr-num red">92 %</div>
+            <div class="sr-txt"><strong>veřejného sektoru</strong> nedokáže najmout specialisty kvůli platům (v EU chybí 299 tis. lidí).</div>
+          </div>
+          <div class="stat-row">
+            <div class="sr-num">46 %</div>
+            <div class="sr-txt"><strong>českých organizací</strong> nemá dostatečný rozpočet a polovina neumí náklady ani odhadnout.</div>
+          </div>
+          <div class="stat-row">
+            <div class="sr-num">51 %</div>
+            <div class="sr-txt"><strong>malých a středních firem v EU</strong> záplatuje kritické chyby déle než 3 měsíce (63 % netestuje).</div>
+          </div>
+          <div class="stat-row">
+            <div class="sr-num">59 %</div>
+            <div class="sr-txt"><strong>organizací v ČR</strong> už řeší nedostatek vlastních odborníků outsourcingem na trhu.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ftr">
+        <div>Zdroje: NÚKIB ZSKB 2025 (2026); ENISA NIS Investments (2025); PwC GDTI (2025); NKÚ (2026)</div>
+        <div class="pg">6 / 10</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: NABÍDKA NA TRHU -->
+    <section class="slide">
+      <h2>Struktura českého trhu bezpečnostních služeb</h2>
+
+      <div class="content">
+        <table class="clean">
+          <thead>
+            <tr>
+              <th>Segment</th>
+              <th>Klíčoví hráči v ČR</th>
+              <th>Hlavní role pro NIS2</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Poradenství a právo</td>
+              <td>PwC, Deloitte, EY, KPMG · Havel &amp; Partners · Gordic</td>
+              <td>Směrnice, audity a smlouvy; Gordic dodává obcím (Ginis).</td>
+            </tr>
+            <tr>
+              <td>Operátoři (Telco)</td>
+              <td>O2 Czech Republic · T-Mobile ČR</td>
+              <td>Podnikový dohled (SOC), datacentra, balíčky pro střední firmy.</td>
+            </tr>
+            <tr>
+              <td>Integrátoři a MSSP</td>
+              <td>Aricoma · Corpus Solutions · Anect · Soitron</td>
+              <td>Složitá firemní a průmyslová prostředí, nepřetržitý dohled.</td>
+            </tr>
+            <tr>
+              <td>Výrobci nástrojů</td>
+              <td>ESET · Whalebone · Safetica · Flowmon · Greycortex</td>
+              <td>Ochrana stanic a řízený dohled, ochrana domén, sítí a dat.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="table-note">
+          <strong>Veřejný dohled a podpora:</strong> NÚKIB (vyšší režim) · CZ.NIC / CSIRT.CZ (nižší režim) · CyberSecurity Hub Brno.
+        </div>
+      </div>
+
+      <div class="ftr">
+        <div>Zdroje: Výroční zprávy 2025 (O2, T-Mobile, Corpus, ESET, GORDIC); Aricoma; VŠKP Bartůňková (2025)</div>
+        <div class="pg">7 / 10</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: LIMITY NABÍDKY -->
+    <section class="slide">
+      <h2>Trh naráží na cenový a kapacitní strop</h2>
+
+      <div class="content">
+        <div class="hero-split">
+          <div class="hero-box">
+            <div class="big">240 tis. Kč</div>
+            <p>měsíčně stojí základní podnikové SOC u O2 (~2,9 mil. Kč ročně) — pro většinu z 6 000+ firem nedosažitelné.</p>
+          </div>
+
+          <ul class="pts">
+            <li><strong>Drahé papíry:</strong> už základní dokumentace stojí kolem 800 tis. Kč, ale sama o sobě útok nezastaví.</li>
+            <li><strong>Málo analytiků:</strong> jádro SOC Aricomy má 21 lidí; u O2 drží 24/7 směny jen první linie operátorů.</li>
+            <li><strong>Kapitál nestačí:</strong> Aricoma akvizice integrovala, zadlužený Thein se rozpadl (přechod pod Alintrust 2026).</li>
+            <li><strong>Směr trhu:</strong> drahé zakázky na člověkodny ustupují službám na předplatné.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ftr">
+        <div>Zdroje: O2 SEC ceník &amp; BDO SOC 3 (2025); Aricoma CDC (2025); ChannelTrends (2026); VŠKP Bartůňková (2025)</div>
+        <div class="pg">8 / 10</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: NOVÉ MODELY -->
+    <section class="slide">
+      <h2>Nové modely: předplatné, sdílení a automatizace</h2>
+
+      <div class="content" style="justify-content: center;">
+        <ul class="pts" style="gap: 26px;">
+          <li><strong>Externí manažer bezpečnosti (vCISO):</strong> nižší režim dovoluje roli sdílet (BDO, Deloitte, Seyfor); odpovědnost vedení ale přenést nelze.</li>
+          <li><strong>Sdílený dohled a AI:</strong> pro střední firmy předplatné (ESET investuje 40 mil. EUR do AI dohledu); pro nemocnice a kraje veřejné sítě (<em>CESNET hSOC</em> — 23 nemocnic, Jihomoravský kraj).</li>
+          <li><strong>Oborové aliance a dotace:</strong> koalice propojují právo a IT (<em>NIS2READY</em>, <em>All4Cyber</em>); dotační výzva IROP (1,8 mld. Kč) je vyčerpána jen z 19 % a prodloužena do června 2027.</li>
+          <li><strong>Selektivní konsolidace:</strong> Aricoma kupuje regionální IT firmy, dluhový Thein se rozpadl (Alintrust); kapitál míří do českých produktů (Whalebone, Safetica).</li>
+        </ul>
+      </div>
+
+      <div class="ftr">
+        <div>Zdroje: ESET (2026); CESNET hSOC (2026); Jihomoravský kraj; MMR ČR / IROP (2026); BDO; Deloitte</div>
+        <div class="pg">9 / 10</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: ZÁVĚR A DOPORUČENÍ -->
+    <section class="slide">
+      <h2>Závěr a doporučení pro praxi</h2>
+
+      <div class="content">
+        <div class="cols-2">
+          <div>
+            <h3>Pro firmy a úřady</h3>
+            <ul class="pts">
+              <li>Velké podniky: kombinovat vlastního garanta s externím 24/7 dohledem a nezávislým auditem.</li>
+              <li>Střední firmy: investovat nejdřív do technického základu (dvoufázové ověřování, zálohy, řízený dohled), ne jen do směrnic.</li>
+              <li>Obce a nemocnice: zapojit se do sdílených veřejných center a využít prodloužené dotace IROP.</li>
+            </ul>
+          </div>
+
+          <div class="col-divider">
+            <h3>Pro analytiky a dodavatele</h3>
+            <ul class="pts">
+              <li>Hlavní růst leží u 4 252 subjektů v nižším režimu a 205 obcí s rozšířenou působností.</li>
+              <li>Trh se přesouvá od jednorázových projektů k opakovaným předplatným a automatizaci.</li>
+              <li>Rozhodovat bude finanční stabilita dodavatelů, čerpání dotací a chystaná pravidla pro dodavatele.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="team-bar">
+          <div>Daniel Petr (KIQ1) · Adam Vařil (KIQ2) · Martin Indra (KIQ3) · Filip Kováč (KIQ4)</div>
+          <div><strong>Děkujeme za pozornost</strong></div>
+        </div>
+      </div>
+
+      <div class="ftr">
+        <div>Kompletní zdroje a citace (APA) v odevzdaném summary (4IT550_TEAM12_NIS2_Summary.pdf)</div>
+        <div class="pg">10 / 10</div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const btn = document.getElementById('togglePresent');
+      const counter = document.getElementById('slideCounter');
+      let current = 0;
+
+      function scaleSlide() {
+        if (!document.body.classList.contains('present')) {
+          slides.forEach(s => { s.style.transform = ''; });
+          return;
+        }
+        const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+        slides.forEach(s => { s.style.transform = `scale(${scale})`; });
+      }
+
+      function show(idx) {
+        current = Math.max(0, Math.min(slides.length - 1, idx));
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        counter.textContent = document.body.classList.contains('present')
+          ? `${current + 1} / ${slides.length}`
+          : `${slides.length} slidů`;
+      }
+
+      function togglePresent() {
+        document.body.classList.toggle('present');
+        btn.textContent = document.body.classList.contains('present') ? 'Přehled (Esc)' : 'Prezentovat (P)';
+        show(current);
+        scaleSlide();
+      }
+
+      btn.addEventListener('click', togglePresent);
+      window.addEventListener('resize', scaleSlide);
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'p' || e.key === 'P') {
+          togglePresent();
+        } else if (e.key === 'Escape' && document.body.classList.contains('present')) {
+          togglePresent();
+        } else if (document.body.classList.contains('present')) {
+          if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+            e.preventDefault();
+            show(current + 1);
+          } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+            e.preventDefault();
+            show(current - 1);
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

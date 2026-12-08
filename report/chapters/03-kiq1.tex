@@ -1,44 +1,38 @@
-\section{Regulatorní povinnosti a nejvíce zasažené sektory (KIQ1)}
+\section{Regulatorní povinnosti a nejvíce zasažené sektory}
 \label{sec:kiq1}
 
-Nový zákon č.~264/2025~Sb., o~kybernetické bezpečnosti (transpozice směrnice NIS2), nabyl účinnosti 1.~listopadu 2025 a~přinesl nejzásadnější rozšíření digitální regulace v~českém právním řádu od roku 2014 \cite{zakon264_2025,nukib2026zprava2025}. Zatímco podle předchozí úpravy evidoval Národní úřad pro kybernetickou a~informační bezpečnost (NÚKIB) k~31.~říjnu 2025 pouze stovky povinných správců (69 správců kritické informační infrastruktury, 151 správců základních služeb a~194 správců významných informačních systémů), nová legislativa cílí na více než šest tisíc organizací \cite{nukib2026zprava2025,nukib2024ria759}. Zásadní změnou je přechod od pasivního určování správců úřadem k~aktivní samoidentifikaci: každá organizace musí sama vyhodnotit, zda poskytuje některou ze 102 regulovaných služeb ve 22 odvětvích podle vyhlášky č.~408/2025~Sb. a~současně naplňuje kritérium významnosti \cite{vyhlaska408_2025}. Tím je zpravidla status středního či velkého podniku dle evropské definice (alespoň 50 zaměstnanců nebo roční obrat či bilanční suma nad 10~mil.~EUR v~konsolidaci celé skupiny), u~vybraných digitálních služeb a~orgánů veřejné správy však regulace dopadá bez ohledu na velikost \cite{deloitte_cz_nis2_2025,vyhlaska408_2025}.
+Nový zákon č.~264/2025~Sb., účinný od 1.~listopadu 2025, rozšířil regulaci ze stovek správců (k~31.~říjnu 2025: 69 KII, 151 ZZS, 194 VIS) na více než šest tisíc organizací. Zásadní změnou je povinná samoidentifikace: každá organizace musí sama ověřit, zda poskytuje některou ze 102 regulovaných služeb ve 22 odvětvích podle vyhlášky č.~408/2025~Sb. a~naplňuje kritérium významnosti -- zpravidla min. 50 zaměstnanců nebo obrat nad 10~mil.~EUR v~rámci skupiny, u~vybraných digitálních služeb a~veřejné správy pak bez ohledu na velikost \cite{zakon264_2025,vyhlaska408_2025}.
 
-Praxe prvního roku účinnosti ukázala pozdní mobilizaci trhu i~přísnější zařazení subjektů, než předpokládala vládní analýza dopadů. Do konce základní 60denní lhůty (31.~prosince 2025) podalo ohlášení přes Portál NÚKIB 4~505 organizací, přičemž denní nápor kulminoval až v~polovině prosince (409 ohlášení 18.~prosince) \cite{nukib2026cinnost2025}. Do června 2026 vzrostl počet registrovaných subjektů na 5~768, z~toho 1~516 v~režimu vyšších povinností (26,3~\%) a~4~252 v~režimu nižších povinností (73,7~\%) \cite{sedlakova2026registrace}. Podíl přísnějšího režimu je tak zhruba o~polovinu vyšší oproti předběžným odhadům zprávy RIA (1~000 ku 5~000) \cite{nukib2024ria759}, k~čemuž přispívá zákonné pravidlo \uv{jeden subjekt = jeden režim} (spadá-li do vyššího režimu alespoň jedna služba, řídí se jím celá organizace).
+Do konce 60denní lhůty (31.~prosince 2025) podalo ohlášení přes Portál NÚKIB 4~505 organizací, se špičkou 409 ohlášení 18.~prosince \cite{nukib2026cinnost2025}. Do června 2026 vzrostl počet registrovaných na 5~768 subjektů: 1~516 ve vyšším režimu (26,3~\%) a~4~252 v~nižším (73,7~\%) \cite{sedlakova2026registrace}. Podíl přísnějšího režimu je tak zhruba o~polovinu vyšší než předpokládala vládní RIA (1~000 ku 5~000), k~čemuž přispívá pravidlo \uv{jeden subjekt = jeden režim} \cite{nukib2024ria759}.
 
 \subsection{Hlavní povinnosti, lhůty a~sankční rámec}
 
-Zákon staví na dvourychlostní architektuře: režim vyšších povinností upravuje vyhláška č.~409/2025~Sb., zatímco režim nižších povinností vyhláška č.~410/2025~Sb. \cite{vyhlaska409_2025,vyhlaska410_2025}. Po podání ohlášení a~doručení správního rozhodnutí o~registraci má organizace 30~dnů na doplnění kontaktních údajů a~jeden rok na zavedení bezpečnostních opatření a~spuštění ostrého hlášení incidentů \cite{zakon264_2025,nukib2026manual}. Významný nárůst odpovědnosti doprovází skokové zpřísnění sankcí: namísto symbolických pokut starého zákona (za celý rok 2025 uložil NÚKIB pokuty v~úhrnu jen 610~tis.~Kč \cite{nukib2026cinnost2025}) hrozí pokuty až do 250~mil.~Kč nebo 2~\% celosvětového obratu ve vyšším režimu a~do 175~mil.~Kč nebo 1,4~\% obratu v~nižším režimu, doplněné ve vyšším režimu o~možnost dočasného zákazu výkonu funkce člena statutárního orgánu nejméně na šest měsíců \cite{zakon264_2025}. Srovnání obou režimů shrnuje tabulka~\ref{tab:kiq1-rezimy}.
+Po doručení registrace má organizace 30~dnů na kontaktní údaje a~jeden rok na zavedení opatření podle vyhlášek č.~409/2025~Sb. a~410/2025~Sb. i~hlášení incidentů \cite{nukib2026manual}. Namísto symbolických pokut starého zákona -- za celý rok 2025 uložil NÚKIB jen 610~tis.~Kč -- hrozí sankce až 250~mil.~Kč či 2~\% obratu a~zákaz výkonu funkce člena statutárního orgánu min. na 6 měsíců (§~58) ve vyšším režimu a~až 175~mil.~Kč či 1,4~\% obratu v~nižším režimu, jak shrnuje tabulka~\ref{tab:kiq1-rezimy}.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Srovnání požadavků v~režimu vyšších a~nižších povinností dle zákona č.~264/2025~Sb.}
 \label{tab:kiq1-rezimy}
 \footnotesize
-\renewcommand{\arraystretch}{1.08}
-\begin{tabularx}{\textwidth}{P{2.8cm} P{5.6cm} L}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabularx}{\textwidth}{P{2.5cm} P{5.6cm} L}
 \toprule
-\textbf{Oblast povinností} & \textbf{Vyšší režim (vyhl. č.~409/2025~Sb.)} & \textbf{Nižší režim (vyhl. č.~410/2025~Sb.)} \\
+\textbf{Oblast} & \textbf{Vyšší režim (vyhl. č.~409/2025~Sb.)} & \textbf{Nižší režim (vyhl. č.~410/2025~Sb.)} \\
 \midrule
 Registrováno (6/2026) & 1~516 subjektů (26,3~\%) & 4~252 subjektů (73,7~\%) \\
-Systém řízení a~rizika & Formalizovaný ISMS, hodnocení rizik min. 1$\times$ ročně, plný rozsah opatření. & Performativní princip přiměřenosti: 5 neopominutelných a~6 vyhodnotitelných opatření v~ročně aktualizovaném přehledu. \\
-Vedení a~odborné role & Oddělené role (manažer, architekt, garant aktiva, nezávislý auditor) s~praxí min. 3 roky; povinné školení vedení. & Jedna pověřená osoba (lze sdílet či outsourcovat), bez podmínky 3leté praxe; povinné školení vrcholného vedení. \\
-Technické zajištění a~testy & Komplexní technická opatření vč. OT/SCADA (§~27); nezávislý audit a~pentesty nejméně 1$\times$ za 2 roky. & MFA či krypto klíče (jinak silná hesla 12/17/22 znaků), ochrana perimetru, logování, segmentace, zálohy; bez auditu. \\
-Hlášení incidentů & Třífázově přes Portál NÚKIB (24~h / 72~h / 30~dnů); i~incidenty s~možným úmyslem (řeší GovCERT.CZ). & Shodné lhůty (24~h / 72~h / 30~dnů), ale pouze incidenty s~významným dopadem (koordinuje CSIRT.CZ). \\
-Dodavatelé a~sankce & Smluvní řízení + prověřování strategických dodavatelů; pokuta do 250~mil.~Kč / 2~\% obratu a~zákaz funkce vedení. & Smluvní doložky dle přílohy č.~2 (vč. likvidace dat); pokuta do 175~mil.~Kč / 1,4~\% obratu. \\
+Řízení a~rizika & Formalizovaný ISMS, hodnocení rizik min. 1$\times$ ročně, plný rozsah opatření. & Princip přiměřenosti: 5 neopominutelných a~6 vyhodnotitelných opatření (roční přehled). \\
+Vedení a~role & Oddělené role (manažer, architekt, garant, nezávislý auditor) s~praxí 3 roky; školení vedení. & Jedna pověřená osoba (lze sdílet/outsourcovat), bez podmínky praxe; školení vedení. \\
+Technika a~testy & Komplexní opatření vč. OT/SCADA (§~27); nezávislý audit a~pentesty min. 1$\times$ za 2 roky. & MFA či krypto klíče (jinak hesla 12/17/22 znaků), perimetr, logování, segmentace, zálohy. \\
+Hlášení incidentů & 24~h / 72~h / 30~dnů; i~možný úmysl (GovCERT.CZ). & Shodné lhůty, pouze incidenty s~významným dopadem (CSIRT.CZ). \\
+Dodavatelé a~sankce & Smluvní řízení + prověřování strategických dodavatelů; do 250~mil.~Kč / 2~\%, zákaz funkce. & Smluvní doložky dle přílohy č.~2; pokuta do 175~mil.~Kč / 1,4~\% obratu. \\
 \bottomrule
 \end{tabularx}
 \par\vspace{1mm}
-{\scriptsize \emph{Zdroj: Vlastní zpracování dle \cite{zakon264_2025,vyhlaska409_2025,vyhlaska410_2025,nukib2026manual,sedlakova2026registrace}.}}
+{\scriptsize \emph{Zdroj: Vlastní zpracování \cite{zakon264_2025,vyhlaska409_2025,vyhlaska410_2025,nukib2026manual,sedlakova2026registrace}.}}
 \end{table}
 
-Za klíčové implementační riziko přechodného období lze označit mezeru v~oblasti dodavatelského řetězce. Zatímco povinnost promítnout bezpečnostní požadavky do obchodních smluv (v~nižším režimu dle přílohy č.~2 vyhlášky č.~410/2025~Sb.) platí pro všechny regulované subjekty, národní mechanismus prověřování dodavatelů do strategicky významných služeb zůstával dle zprávy NÚKIB ještě v~září 2026 neaktivní, protože obě navazující nařízení vlády (o~nepominutelných funkcích a~strategicky významných službách) uvízla v~meziresortním připomínkovém řízení \cite{nukib2026zprava2025}. Regulátor tuto mezeru v~mezidobí částečně nahrazuje vydáváním varování (např. před předáváním dat a~vzdálenou správou z~ČLR), která musí organizace zohlednit v~analýze rizik \cite{nukib2026zprava2025}.
+Přechodným rizikem je mezera v~prověřování strategických dodavatelů: obě navazující vládní nařízení byla ještě v~září 2026 v~připomínkovém řízení, takže NÚKIB mezeru nahrazuje varováními, například před přenosem dat a~vzdálenou správou z~ČLR \cite{nukib2026zprava2025}.
 
 \subsection{Nejvíce zasažené sektory a~typy institucí}
 
-Zatímco tradiční jádro kritické infrastruktury (velké banky podléhající rovněž nařízení DORA a~klíčové energetické podniky) čelí zejména koordinačním povinnostem mezi dohledem ČNB a~NÚKIB, největší skok v~regulatorní zátěži dopadá na tři skupiny subjektů, které dříve pod zákonem nestály:
-\begin{enumerate}[leftmargin=*,nosep]
-  \item \textbf{Zdravotnictví:} V~průběžném přehledu NÚKIB pro nižší režim tvoří zdravotnictví nejpočetnější odvětví s~podílem 21,47~\% \cite{nukib2026statistiky}, přičemž regionální nemocnice a~zdravotnická zařízení jsou zároveň častým terčem ransomwaru (v~roce 2025 zasáhl např. nemocnici v~Nymburku \cite{nukib2026zprava2025}).
-  \item \textbf{Výrobní, potravinářský a~chemický průmysl:} Střední a~velké průmyslové podniky (vč. klíčového automobilového sektoru v~CZ-NACE~29, kde sériová výroba osobních vozidel spadá přímo do vyššího režimu \cite{vyhlaska408_2025}) se potýkají s~technologickým dluhem v~provozních sítích (OT/SCADA stroje bez podpory výrobce vyžadující síťovou izolaci \cite{nukib2026manual}) a~zároveň přenášejí smluvní požadavky na své menší subdodavatele \cite{nukib2024ria759}.
-  \item \textbf{Veřejná správa a~205 obcí s~rozšířenou působností (ORP):} Plošné zařazení všech 205 ORP vytváří ostrou disproporci mezi zákonnými nároky a~interními kapacitami, protože 92~\% institucí veřejného sektoru nedokáže odborníky najmout kvůli platovým stropům \cite{nukib2024ria759,nukib2026zprava2025}.
-\end{enumerate}
-Tato kombinace vysokého nárůstu regulovaných subjektů a~omezených interních kapacit bezprostředně vysvětluje nízkou připravenost nově dotčených firem i~úřadů (viz kap.~\ref{sec:kiq2}) a~tlačí poptávku směrem k~externím dodavatelům (viz kap.~\ref{sec:kiq3} a~\ref{sec:kiq4}).
+Zatímco velké banky (souběh s~DORA) a~energetika řeší sladění dohledu ČNB a~NÚKIB, největší regulatorní skok dopadá na tři dosud převážně neregulované segmenty: (1)~\textbf{zdravotnictví} jako nejpočetnější odvětví v~nižším režimu s~podílem 21,47~\% a~častý terč ransomwaru (např. Nemocnice Nymburk 2025); (2)~\textbf{výrobní, potravinářský a~chemický průmysl} včetně automobilového sektoru ve vyšším režimu s~technologickým dluhem v~OT/SCADA a~přenesením smluvních požadavků na subdodavatele; (3)~\textbf{veřejnou správu a~205 ORP} s~ostrou disproporcí mezi nároky zákona a~interními kapacitami \cite{nukib2026statistiky,nukib2026zprava2025}.

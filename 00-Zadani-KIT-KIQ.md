@@ -64,6 +64,6 @@
 - [x] Zpracovat výchozí zdroje (NÚKIB, ENISA, PwC, Deloitte, VŠKP) a doplnit primární data o českých dodavatelích
 - [x] Vyplnit profily klíčových hráčů trhu v `entities/` (9 profilů pro KIQ3)
 - [x] Dokončit analytické soubory `analysis/KIQ1–KIQ4` (`KIQ1`, `KIQ2`, `KIQ3`, `KIQ4` hotovo)
-- [ ] Sestavit 8–12stránkové summary v `report/main.tex` + `report/reference.bib`
-- [ ] Připravit prezentaci do `presentation/` (rozdělení mluvených částí pro všechny 4 členy)
+- [x] Sestavit 8–12stránkové summary v `report/main.tex` + `report/reference.bib`
+- [x] Připravit prezentaci do `presentation/` (rozdělení mluvených částí pro všechny 4 členy)
 - [ ] Odevzdat do Moodle do **9. 12. 2026 (23:59)**

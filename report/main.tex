@@ -17,6 +17,12 @@
 \def\Vedouci{PhDr. Jan Černý, Ph.D.}
 \def\Datum{\today}
 
+\usepackage[section]{placeins}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}
+
 \begin{document}
 
 % --- TITULNÍ STRANA ---
@@ -82,11 +88,14 @@ Fakulta informatiky a statistiky\par}
 \fi
 
 % ==========================================
-% EXECUTIVE SUMMARY A OBSAH
+% OBSAH (ŘÍMSKÉ ČÍSLOVÁNÍ) A EXECUTIVE SUMMARY (STR. 1)
 % ==========================================
-\input{chapters/00-executive-summary}
-
+\pagenumbering{roman}
 \tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\input{chapters/00-executive-summary}
 
 % ==========================================
 % HLAVNÍ KAPITOLY (cca 8-12 NORMOSTRAN = 14 400-21 600 ZNAKŮ VČ. MEZER)
@@ -106,6 +115,8 @@ Fakulta informatiky a statistiky\par}
 % ==========================================
 % SEZNAM ZDROJŮ
 % ==========================================
+{\raggedright
 \printbibliography[heading=bibintoc,title={Seznam použité literatury a zdrojů}]
+}
 
 \end{document}
